@@ -53,6 +53,12 @@ sprint={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Solid"
+2d_physics/layer_2="NPCs"
+2d_physics/layer_3="Exits"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
