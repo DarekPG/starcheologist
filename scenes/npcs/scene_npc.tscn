@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cegyae0acjixv"]
+
+[ext_resource type="Script" uid="uid://c451hvehy8fuo" path="res://scripts/script_animation_component.gd" id="1_25t26"]
+
+[sub_resource type="Gradient" id="Gradient_217ml"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.15608466, 0.46296296, 0.6269841)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.47843137, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_25t26"]
+gradient = SubResource("Gradient_217ml")
+width = 44
+height = 22
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="NPC" type="CharacterBody2D" unique_id=684433753]
+motion_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=230018865]
+y_sort_enabled = true
+
+[node name="Shadow" type="Sprite2D" parent="AnimatedSprite2D" unique_id=1045261855]
+modulate = Color(0.07637499, 0.058499996, 0.13, 0.29803923)
+show_behind_parent = true
+y_sort_enabled = true
+position = Vector2(0, 41)
+texture = SubResource("GradientTexture2D_25t26")
+
+[node name="AnimationComponent" type="Node" parent="." unique_id=1544468204 node_paths=PackedStringArray("animated_sprite_2d")]
+script = ExtResource("1_25t26")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1182594152]
