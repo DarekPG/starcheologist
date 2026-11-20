@@ -1,19 +1,11 @@
 [gd_scene format=4 uid="uid://dq1yr4b4o8rea"]
 
+[ext_resource type="Script" uid="uid://gnkp8y2w3qhc" path="res://scripts/script_game.gd" id="1_15nd6"]
 [ext_resource type="PackedScene" uid="uid://dhwiak5s68lbv" path="res://scenes/npcs/scene_npc_player.tscn" id="2_15nd6"]
 
-[sub_resource type="Gradient" id="Gradient_qbjnx"]
-offsets = PackedFloat32Array(0, 0.26984128, 0.73544973)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.2784314, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2i3el"]
-gradient = SubResource("Gradient_qbjnx")
-width = 768
-height = 768
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[node name="Game" type="Node" unique_id=480913834]
+[node name="Game" type="Node" unique_id=723953600]
+script = ExtResource("1_15nd6")
+metadata/_custom_type_script = "uid://gnkp8y2w3qhc"
 
 [node name="World" type="Node2D" parent="." unique_id=1815901708]
 y_sort_enabled = true
@@ -35,17 +27,13 @@ tile_map_data = PackedByteArray("AAD7//v/AAAAAAkAAAD8//v/AAABAAkAAAD9//v/AAACAAg
 
 [node name="Player" parent="World" unique_id=684433753 instance=ExtResource("2_15nd6")]
 y_sort_enabled = true
-position = Vector2(30, -77)
-collision_layer = 1
 motion_mode = 0
 
 [node name="Camera2D" type="Camera2D" parent="World/Player" unique_id=1693165824]
-limit_left = -649
-limit_right = 1181
-
-[node name="PointLight2D" type="PointLight2D" parent="World/Player" unique_id=2131492422]
-visible = false
-energy = 1.1
-texture = SubResource("GradientTexture2D_2i3el")
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
 
 [node name="Decor" type="Node2D" parent="World" unique_id=194491755]
+
+[node name="Exits" type="Node2D" parent="World" unique_id=1418482406]

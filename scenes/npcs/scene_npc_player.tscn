@@ -121,6 +121,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_25t26"]
 size = Vector2(48, 20)
 
+[sub_resource type="Gradient" id="Gradient_qbjnx"]
+offsets = PackedFloat32Array(0, 0.26984128, 0.73544973)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.2784314, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_217ml"]
+gradient = SubResource("Gradient_qbjnx")
+width = 768
+height = 768
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="Player" unique_id=684433753 groups=["player"] instance=ExtResource("1_agqm6")]
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=230018865]
@@ -145,3 +156,12 @@ shape = SubResource("RectangleShape2D_25t26")
 script = ExtResource("3_217ml")
 animation_component = NodePath("../AnimationComponent")
 character_body = NodePath("..")
+
+[node name="PointLight2D" type="PointLight2D" parent="." index="4" unique_id=1255879534]
+visible = false
+color = Color(0.33544677, 0.1346283, 0.67578125, 1)
+energy = 2.8
+blend_mode = 2
+shadow_color = Color(0.19800007, 0, 0.36, 0.4745098)
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_217ml")
