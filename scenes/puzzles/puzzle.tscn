@@ -1,24 +1,190 @@
 [gd_scene format=4 uid="uid://bnb5d87mo6oro"]
 
+[ext_resource type="Script" uid="uid://7tw5xp8pubr5" path="res://scripts/puzzle/script_puzzle_gameplay_loop.gd" id="1_6j58u"]
 [ext_resource type="Script" uid="uid://bp6q4gp7d5itb" path="res://scripts/script_puzzle_camera.gd" id="1_b32aa"]
+[ext_resource type="Script" uid="uid://dsm8jboh1ymag" path="res://scripts/puzzle/script_cursor.gd" id="2_u0sgx"]
+[ext_resource type="FontFile" uid="uid://dywt8uikrjccy" path="res://assets/font_nullcore_24_regular.ttf" id="3_4y1q8"]
+[ext_resource type="Texture2D" uid="uid://xu7p46cyr0uk" path="res://assets/puzzles/cursor.png" id="3_wubkl"]
+[ext_resource type="Texture2D" uid="uid://dej0rjrx3s7mn" path="res://assets/puzzles/texture_button_build.png" id="4_eqdtg"]
+[ext_resource type="Texture2D" uid="uid://ctr6u031idv0c" path="res://assets/puzzles/texture_button_build_selected.png" id="5_otx6b"]
+[ext_resource type="Texture2D" uid="uid://d18xraxan0iie" path="res://assets/puzzles/texture_button_delete.png" id="5_qeatb"]
+[ext_resource type="Texture2D" uid="uid://dl14grj6j4i4" path="res://assets/puzzles/texture_drill.png" id="6_oyhx4"]
+[ext_resource type="Texture2D" uid="uid://blofcuwjn43yi" path="res://assets/puzzles/texture_button_delete_selected.png" id="7_wubkl"]
+[ext_resource type="Script" uid="uid://ds7ue8jm80pls" path="res://scripts/puzzle/script_tool_button.gd" id="7_xhlu1"]
+[ext_resource type="PackedScene" uid="uid://csx0e8lwfpfag" path="res://assets/puzzles/scenes/scene_puzzle_drill.tscn" id="8_rd7v3"]
+[ext_resource type="Texture2D" uid="uid://cqjneg2xflby6" path="res://assets/puzzles/texture_fan.png" id="9_e2ixe"]
+[ext_resource type="PackedScene" uid="uid://dkurumdwgfffu" path="res://assets/puzzles/scenes/scene_fan.tscn" id="10_he5st"]
+[ext_resource type="Texture2D" uid="uid://cw4o0nwnb7d2r" path="res://assets/puzzles/texture_piston.png" id="11_he5st"]
+[ext_resource type="PackedScene" uid="uid://c57jpmxky0aaw" path="res://assets/puzzles/scenes/scene_piston.tscn" id="12_rkd3o"]
+[ext_resource type="Texture2D" uid="uid://dodukj6tf685d" path="res://assets/puzzles/texture_button_reset.png" id="17_1qux2"]
+[ext_resource type="Texture2D" uid="uid://daliyao5pvpw2" path="res://assets/puzzles/texture_button_reset_pressed.png" id="18_cy4cc"]
 
 [sub_resource type="Environment" id="Environment_4y1q8"]
 background_mode = 3
 glow_enabled = true
 
+[sub_resource type="Gradient" id="Gradient_rqhg3"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.93121696)
+colors = PackedColorArray(1, 1, 1, 0.12941177, 1, 1, 1, 0.39215687)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4y1q8"]
+gradient = SubResource("Gradient_rqhg3")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4y1q8"]
+bg_color = Color(1, 0.3984375, 0, 1)
+corner_detail = 1
+expand_margin_left = 30.0
+expand_margin_top = 30.0
+expand_margin_right = 30.0
+expand_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ai3no"]
+bg_color = Color(1, 0.4, 0, 1)
+draw_center = false
+border_width_left = 3
+border_color = Color(1, 1, 1, 1)
+corner_detail = 1
+expand_margin_left = 15.0
+expand_margin_top = 30.0
+expand_margin_bottom = 30.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_eqdtg"]
+font = ExtResource("3_4y1q8")
+font_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wubkl"]
+bg_color = Color(0.7921569, 0.26666668, 0.07450981, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xhlu1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.102, 0.06324, 0.06324, 0.285)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ilatx"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.285)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8skx"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.224, 0.13888, 0.13888, 0.285)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_1qux2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x63c3"]
+atlas = ExtResource("6_oyhx4")
+region = Rect2(0, 0, 128, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkd3o"]
+atlas = ExtResource("9_e2ixe")
+region = Rect2(0, 0, 64, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qux2"]
+atlas = ExtResource("11_he5st")
+region = Rect2(256, 20, 128, 128)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2i3el"]
+bg_color = Color(1, 0.4, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_x63c3"]
+font = ExtResource("3_4y1q8")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_1qux2"]
+font = ExtResource("3_4y1q8")
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_eqdtg"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_gymnc"]
+color = Color(1, 0.4, 0, 1)
+grow_begin = 4.0
+grow_end = 4.0
+thickness = 2
+vertical = true
+
+[sub_resource type="GDScript" id="GDScript_1dfx8"]
+resource_name = "Reset Button"
+script/source = "extends TextureButton
+
+func _pressed() -> void:
+	get_tree().reload_current_scene()
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_otx6b"]
+bg_color = Color(0.92578125, 0.3445397, 0.13199615, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6j58u"]
+bg_color = Color(0.6816406, 0.21566081, 0.045265198, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
 [node name="Puzzle" type="Node" unique_id=1536255958]
 
 [node name="World" type="Node2D" parent="." unique_id=1606488331]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=1662892185]
+environment = SubResource("Environment_4y1q8")
 
 [node name="Backwalls" type="TileMapLayer" parent="World" unique_id=884210744]
 tile_map_data = PackedByteArray("AAACAAMAAAAAAAMAAAABAAMAAAAAAAMAAAAAAAMAAAAAAAMAAAD//wMAAAAAAAMAAAD+/wEAAAAAAAMAAAD9/wEAAAAAAAMAAAACAAIAAAAAAAMAACABAAIAAAABAAMAAAAAAAIAAAAAAAMAACD//wIAAAAAAAMAACD+/wIAAAABAAMAAAD9/wIAAAABAAMAAAD9/wMAAAABAAMAAAD+/wMAAAABAAMAAAD9/wQAAAABAAMAAAD+/wQAAAAAAAQAAAD//wQAAAABAAMAAAAAAAQAAAABAAMAAAABAAQAAAABAAMAAAACAAQAAAABAAMAAAADAAYAAAABAAMAAAAEAAYAAAABAAMAAAAEAAUAAAABAAMAAAADAAUAAAAAAAQAAAADAAQAAAABAAMAAAAEAAQAAAABAAMAAAAEAAMAAAAAAAQAAAADAAMAAAAAAAQAAAADAAIAAAAAAAQAAAAEAAIAAAABAAMAAAAEAAEAAAAAAAQAAAADAAEAAAABAAMAAAADAAAAAAABAAMAAAAEAAAAAAABAAMAAAABAP//AAABAAMAAAAAAP//AAAAAAQAAAAAAP7/AAABAAMAAAD///7/AAAAAAQAAAD/////AAABAAMAAAD+////AAABAAMAAAD9////AAABAAMAAAD9//7/AAABAAMAAAD9//3/AAAAAAMAAAD+//3/AAABAAMAAAD///3/AAABAAMAAAD8//3/AAAAAAMAAAD8//7/AAAAAAQAAAD+//z/AAAAAAMAAAD///z/AAAAAAMAAAAAAPz/AAAAAAMAAAABAPz/AAABAAMAAAABAPv/AAAAAAMAAAAAAPv/AAAAAAMAACD///v/AAAAAAMAACD+//v/AAAAAAMAACACAPv/AAAAAAMAAAD9//z/AAAAAAMAACD8//z/AAAAAAMAACA=")
 
 [node name="Floor" type="TileMapLayer" parent="World" unique_id=521611216]
+unique_name_in_owner = true
 tile_map_data = PackedByteArray("AAABAAAAAAADAAIAAAAAAAAAAAADAAIAAAD//wAAAAADAAIAAAD+/wAAAAADAAIAAAACAAAAAAAEAAAAAAACAAEAAAAEAAIAAAABAAEAAAAEAAIAAAAAAAEAAAAEAAIAAAD//wEAAAAEAAIAAAACAAIAAAAEAAEAAAABAAIAAAADAAIAAAAAAAIAAAADAAIAAAD//wIAAAADAAEAAAD+/wEAAAACAAEAAAD9/wAAAAADAAIAAAD9/wEAAAABAAEAAAD8/wAAAAADAAIAAAD8/wEAAAADAAIAAAD8/wIAAAADAAIAAAD8/wMAAAADAAIAAAD8/wQAAAADAAIAAAD8/wUAAAADAAIAAAD9/wUAAAADAAIAAAD+/wUAAAAEAAIAAAD//wUAAAADAAIAAAAAAAUAAAAEAAIAAAABAAUAAAADAAIAAAACAAUAAAADAAIAAAAFAAUAAAAEAAIAAAAFAAQAAAAEAAIAAAAFAAMAAAADAAIAAAAFAAIAAAADAAIAAAAFAAEAAAAEAAIAAAAFAAAAAAADAAAAAAAGAAAAAAADAAIAAAAGAAEAAAAEAAIAAAAGAAIAAAADAAIAAAAGAAMAAAAEAAIAAAAGAAQAAAADAAIAAAAGAAUAAAADAAIAAAAHAAUAAAADAAIAAAAHAAQAAAAEAAIAAAAHAAMAAAADAAIAAAAHAAIAAAAEAAIAAAAHAAEAAAADAAIAAAAHAAAAAAAEAAAAAAD9/wQAAAABAAIAAAAAAAMAAAAAAAEAAAD//wQAAAAAAAEAACD+/wQAAAAAAAIAAAADAAYAAAACAAMAAAAEAAYAAAACAAMAAAACAAYAAAADAAIAAAABAAYAAAADAAIAAAAAAAYAAAADAAIAAAD//wYAAAADAAIAAAD+/wYAAAADAAIAAAD9/wYAAAADAAIAAAD8/wYAAAADAAIAAAD8/wcAAAADAAIAAAD9/wcAAAADAAIAAAD+/wcAAAADAAIAAAD//wcAAAADAAIAAAAAAAcAAAADAAIAAAABAAcAAAADAAIAAAACAAcAAAADAAIAAAADAAcAAAADAAIAAAAEAAcAAAADAAIAAAAFAAcAAAADAAIAAAAFAAYAAAADAAIAAAAGAAYAAAADAAIAAAAGAAcAAAADAAIAAAAHAAYAAAADAAIAAAAHAAcAAAADAAIAAAD7/wAAAAADAAAAAAD7/wEAAAADAAIAAAD7/wIAAAADAAIAAAD7/wMAAAADAAIAAAD7/wQAAAADAAIAAAD7/wUAAAADAAIAAAD7/wYAAAADAAIAAAD7/wcAAAADAAIAAAD7/wgAAAADAAEAAAD8/wgAAAADAAIAAAD9/wgAAAADAAIAAAD+/wgAAAADAAIAAAD//wgAAAADAAIAAAAAAAgAAAADAAIAAAABAAgAAAADAAIAAAACAAgAAAADAAIAAAADAAgAAAADAAIAAAAEAAgAAAADAAIAAAAFAAgAAAADAAIAAAAGAAgAAAADAAIAAAAHAAgAAAAEAAEAAAACAPr/AAAEAAEAAAABAPr/AAAEAAIAAAAAAPr/AAAEAAIAAAAAAPv/AAAEAAEAAAD///v/AAAEAAIAAAD///r/AAAEAAIAAAD+//r/AAAEAAIAAAD+//v/AAAEAAIAAAD9//v/AAAEAAIAAAD9//z/AAAEAAEAAAD8//z/AAADAAEAAAD8//v/AAAEAAIAAAD9//r/AAAEAAIAAAD8//r/AAAEAAIAAAD7//r/AAAEAAIAAAD7//v/AAAEAAIAAAD+//z/AAABAAEAAAABAPv/AAABAAEAAAD7//z/AAACAAEAAAD///n/AAADAAIAAAD+//n/AAADAAIAAAD9//n/AAADAAIAAAD8//n/AAADAAIAAAD7//n/AAADAAIAAAA=")
 
 [node name="Grass" type="TileMapLayer" parent="World" unique_id=1659718716]
 position = Vector2(0, 25)
 tile_map_data = PackedByteArray("AAABAP//AAABAAAAAAAAAP//AAAAAAAAAAD/////AAABAAAAAAD+////AAAAAAAAABACAP//AAAAAAAAAAD9////AAABAAAAAAACAAQAAAAAAAAAAAABAAQAAAABAAAAAAAAAAQAAAAAAAAAAAADAAQAAAACAAAAAAD//wQAAAACAAAAABD8////AAABAAAAAAD7////AAABAAAAAAADAP//AAACAAAAAAAGAP//AAABAAAAAAAHAP//AAABAAAAAAAFAP//AAABAAAAAAAEAP//AAACAAAAABAIAP//AAACAAAAAAD6////AAACAAAAABABAPn/AAABAAAAAAACAPn/AAAAAAAAAAAAAPn/AAAAAAAAAAD///j/AAAAAAAAAAD+//j/AAABAAAAAAD9//j/AAABAAAAAAD8//j/AAAAAAAAAAD7//j/AAABAAAAAAAAAPj/AAACAAAAAAD6//j/AAACAAAAABD///n/AAACAAAAABADAPn/AAACAAAAAAA=")
+
+[node name="Spawned Props" type="Node2D" parent="World" unique_id=1753285630]
+script = ExtResource("1_6j58u")
 
 [node name="Camera2D" type="Camera2D" parent="World" unique_id=1425387722]
 limit_smoothed = true
@@ -27,5 +193,278 @@ position_smoothing_speed = 10.0
 editor_draw_limits = true
 script = ExtResource("1_b32aa")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=1662892185]
-environment = SubResource("Environment_4y1q8")
+[node name="Cursor" type="Node2D" parent="World" unique_id=1540491715]
+script = ExtResource("2_u0sgx")
+metadata/_custom_type_script = "uid://dsm8jboh1ymag"
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Cursor" unique_id=283746721]
+modulate = Color(1, 0.9019608, 0, 1)
+texture = SubResource("GradientTexture2D_4y1q8")
+
+[node name="Arrow" type="Sprite2D" parent="World/Cursor" unique_id=396900201]
+texture = ExtResource("3_wubkl")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=413237043]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="CanvasLayer" unique_id=646314847]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+border_width = 2.0
+
+[node name="Container" type="HBoxContainer" parent="CanvasLayer" unique_id=1978698448]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="GameWindow" type="Control" parent="CanvasLayer/Container" unique_id=2097521541]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Container" unique_id=133473591]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Container/MarginContainer" unique_id=430904007]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4y1q8")
+
+[node name="Panel2" type="Panel" parent="CanvasLayer/Container/MarginContainer" unique_id=1943770454]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ai3no")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Container/MarginContainer" unique_id=618927039]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer" unique_id=2065979741]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1722670208]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "Build Menu"
+label_settings = SubResource("LabelSettings_eqdtg")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="CanvasLayer/Container/MarginContainer/VBoxContainer" unique_id=1986993401]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control" unique_id=679463655]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wubkl")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control" unique_id=250231038]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer" unique_id=498812144]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer" unique_id=738232463]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1137771847]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="Drill" type="Button" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=52230055 node_paths=PackedStringArray("cursor")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_rotation = 1.5707964
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.9411765)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_4y1q8")
+theme_override_styles/normal = SubResource("StyleBoxFlat_xhlu1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ilatx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r8skx")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_1qux2")
+icon = SubResource("AtlasTexture_x63c3")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xhlu1")
+cursor = NodePath("../../../../../../../../../../World/Cursor")
+scene = ExtResource("8_rd7v3")
+title = "Drill"
+description = "Destroys the block it's facing."
+
+[node name="Fan" type="Button" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=315910657 node_paths=PackedStringArray("cursor")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_xhlu1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ilatx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r8skx")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_1qux2")
+icon = SubResource("AtlasTexture_rkd3o")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xhlu1")
+cursor = NodePath("../../../../../../../../../../World/Cursor")
+scene = ExtResource("10_he5st")
+title = "Fan"
+description = "Blows wind in a direction, moving the treasure."
+
+[node name="Piston" type="Button" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=2111019193 node_paths=PackedStringArray("cursor")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_xhlu1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ilatx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r8skx")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_1qux2")
+icon = SubResource("AtlasTexture_1qux2")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xhlu1")
+cursor = NodePath("../../../../../../../../../../World/Cursor")
+scene = ExtResource("12_rkd3o")
+title = "Piston"
+description = "Pushes outwards, launching treasure."
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer" unique_id=819197852]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=500695519]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2i3el")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=989413064]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="InspectorTitle" type="Label" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=382712563]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Drill"
+label_settings = SubResource("LabelSettings_x63c3")
+
+[node name="InspectorDescription" type="Label" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1929734621]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Destroys the block it's facing."
+label_settings = SubResource("LabelSettings_1qux2")
+autowrap_mode = 3
+
+[node name="Control2" type="Control" parent="CanvasLayer/Container/MarginContainer/VBoxContainer" unique_id=1624435584]
+custom_minimum_size = Vector2(80, 30)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2" unique_id=578443216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wubkl")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2" unique_id=233474962]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer" unique_id=1117419040]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer/HBoxContainer" unique_id=1571710747]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Build" type="TextureButton" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1656807138]
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_eqdtg")
+texture_normal = ExtResource("4_eqdtg")
+texture_pressed = ExtResource("5_otx6b")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer/HBoxContainer/HBoxContainer" unique_id=523954988]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_gymnc")
+
+[node name="Delete" type="TextureButton" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer/HBoxContainer/HBoxContainer" unique_id=732792820]
+custom_minimum_size = Vector2(17, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_eqdtg")
+texture_normal = ExtResource("5_qeatb")
+texture_pressed = ExtResource("7_wubkl")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer/HBoxContainer" unique_id=1896603177]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_gymnc")
+
+[node name="Reset" type="TextureButton" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer/HBoxContainer" unique_id=1756802519]
+custom_minimum_size = Vector2(17, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("17_1qux2")
+texture_pressed = ExtResource("18_cy4cc")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_1dfx8")
+
+[node name="Button" type="Button" parent="CanvasLayer/Container/MarginContainer/VBoxContainer" unique_id=406731152]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4y1q8")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wubkl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_otx6b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6j58u")
+text = "Start Round"
+
+[connection signal="mouse_entered" from="CanvasLayer/Container/GameWindow" to="World/Cursor" method="enable"]
+[connection signal="mouse_exited" from="CanvasLayer/Container/GameWindow" to="World/Cursor" method="disable"]
+[connection signal="toggled" from="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer/HBoxContainer/HBoxContainer/Build" to="World/Cursor" method="change_build_mode"]
+[connection signal="pressed" from="CanvasLayer/Container/MarginContainer/VBoxContainer/Button" to="World/Spawned Props" method="run_game"]

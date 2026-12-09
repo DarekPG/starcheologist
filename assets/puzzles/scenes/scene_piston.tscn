@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://c57jpmxky0aaw"]
+
+[ext_resource type="Script" uid="uid://dtj2pqr2yeuw0" path="res://scripts/puzzle/props/script_prop_piston.gd" id="1_6ogmc"]
+[ext_resource type="Texture2D" uid="uid://cw4o0nwnb7d2r" path="res://assets/puzzles/texture_piston.png" id="2_45xqf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3q0w"]
+atlas = ExtResource("2_45xqf")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm2vo"]
+atlas = ExtResource("2_45xqf")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jtht"]
+atlas = ExtResource("2_45xqf")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5l0es"]
+atlas = ExtResource("2_45xqf")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ogmc"]
+atlas = ExtResource("2_45xqf")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45xqf"]
+atlas = ExtResource("2_45xqf")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2i3el"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3q0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jm2vo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jtht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5l0es")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ogmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45xqf")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2i3el"]
+size = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ogmc"]
+size = Vector2(128, 64)
+
+[node name="Piston" type="Node2D" unique_id=529718228]
+script = ExtResource("1_6ogmc")
+always = true
+use_time = 0.01
+free_on_done = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=892843521]
+position = Vector2(32, -32)
+sprite_frames = SubResource("SpriteFrames_2i3el")
+frame = 5
+frame_progress = 1.0
+
+[node name="AreaCenter" type="Area2D" parent="." unique_id=307351946]
+position = Vector2(32, -64)
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCenter" unique_id=1813499038]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_2i3el")
+
+[node name="AreaLeft" type="Area2D" parent="." unique_id=95057195]
+position = Vector2(-32, -32)
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLeft" unique_id=1625411107]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2i3el")
+
+[node name="AreaRight" type="Area2D" parent="." unique_id=333446166]
+position = Vector2(96, -32)
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaRight" unique_id=154192019]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_2i3el")
+
+[node name="DeleteArea" type="Area2D" parent="." unique_id=1077556440]
+position = Vector2(0, -32)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeleteArea" unique_id=1475302337]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_6ogmc")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1613051086]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=487944654]
+position = Vector2(32, 0)
+shape = SubResource("RectangleShape2D_6ogmc")
+debug_color = Color(1, 1, 1, 0)

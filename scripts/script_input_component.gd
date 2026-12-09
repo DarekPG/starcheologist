@@ -1,6 +1,5 @@
 extends Node; class_name InputComponent
 
-
 @export var animation_component: AnimationComponent
 @export var character_body: CharacterBody2D
 
@@ -22,4 +21,4 @@ func _physics_process(_delta: float) -> void:
 	character_body.move_and_slide()
 
 	if Input.is_action_just_pressed(&"flashlight"):
-		light.enabled = not light.enabled
+		light.visible = not light.visible

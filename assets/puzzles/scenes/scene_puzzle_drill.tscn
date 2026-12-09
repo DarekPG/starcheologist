@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://csx0e8lwfpfag"]
+
+[ext_resource type="Script" uid="uid://c6uwem30vs8dd" path="res://scripts/puzzle/props/script_prop_drill.gd" id="1_fkv52"]
+[ext_resource type="Texture2D" uid="uid://dl14grj6j4i4" path="res://assets/puzzles/texture_drill.png" id="1_foay7"]
+
+[sub_resource type="Gradient" id="Gradient_fkv52"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.93121696)
+colors = PackedColorArray(1, 1, 1, 0.12941177, 1, 1, 1, 0.39215687)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_foay7"]
+gradient = SubResource("Gradient_fkv52")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkv52"]
+atlas = ExtResource("1_foay7")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xxtj"]
+atlas = ExtResource("1_foay7")
+region = Rect2(128, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyp81"]
+atlas = ExtResource("1_foay7")
+region = Rect2(256, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcige"]
+atlas = ExtResource("1_foay7")
+region = Rect2(384, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krqqw"]
+atlas = ExtResource("1_foay7")
+region = Rect2(512, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47ao1"]
+atlas = ExtResource("1_foay7")
+region = Rect2(640, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_078c1"]
+atlas = ExtResource("1_foay7")
+region = Rect2(768, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcbve"]
+atlas = ExtResource("1_foay7")
+region = Rect2(896, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7docq"]
+atlas = ExtResource("1_foay7")
+region = Rect2(1024, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8kxl"]
+atlas = ExtResource("1_foay7")
+region = Rect2(1152, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7627"]
+atlas = ExtResource("1_foay7")
+region = Rect2(1280, 0, 128, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2i3el"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkv52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xxtj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyp81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcige")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krqqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47ao1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_078c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcbve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7docq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8kxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7627")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 40.0
+}]
+
+[node name="ScenePuzzleDrill" type="Node2D" unique_id=1459333411]
+script = ExtResource("1_fkv52")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1032487434]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(0, -64)
+texture = SubResource("GradientTexture2D_foay7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1615353179]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_2i3el")
+autoplay = "default"
+frame_progress = 0.66323006
+offset = Vector2(-32, 0)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=229577267]
+position = Vector2(0, -96)

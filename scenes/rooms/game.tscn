@@ -2,6 +2,50 @@
 
 [ext_resource type="Script" uid="uid://gnkp8y2w3qhc" path="res://scripts/script_game.gd" id="1_15nd6"]
 [ext_resource type="PackedScene" uid="uid://dhwiak5s68lbv" path="res://scenes/npcs/scene_npc_player.tscn" id="2_15nd6"]
+[ext_resource type="Script" uid="uid://cmj12iva4bgbk" path="res://scripts/dialogue/script_dialog.gd" id="3_53i6v"]
+[ext_resource type="FontFile" uid="uid://dywt8uikrjccy" path="res://assets/font_nullcore_24_regular.ttf" id="3_qbjnx"]
+[ext_resource type="AudioStream" uid="uid://cmtu3ve47wilf" path="res://assets/sfx/sfx_dialogue_blip.wav" id="5_w0uk6"]
+[ext_resource type="Shader" uid="uid://dyie2ailpy65w" path="res://shaders/shader_fade_out.gdshader" id="6_o7igw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aj8j7"]
+bg_color = Color(1, 0.4, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gymnc"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_2i3el"]
+font = ExtResource("3_qbjnx")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_gymnc"]
+font = ExtResource("3_qbjnx")
+font_size = 32
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2i3el"]
+shader = ExtResource("6_o7igw")
+shader_parameter/progress = 0.999999977648
+shader_parameter/outside_color = Color(0, 0, 0, 1)
+shader_parameter/inside_color = Color(1, 1, 1, 0)
 
 [node name="Game" type="Node" unique_id=723953600]
 script = ExtResource("1_15nd6")
@@ -37,3 +81,96 @@ position_smoothing_speed = 10.0
 [node name="Decor" type="Node2D" parent="World" unique_id=194491755]
 
 [node name="Exits" type="Node2D" parent="World" unique_id=1418482406]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=799705445]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=757391175]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI" unique_id=606019341]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -188.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 25
+
+[node name="Dialog" type="Control" parent="CanvasLayer/UI/MarginContainer" unique_id=674217465]
+unique_name_in_owner = true
+process_mode = 2
+layout_mode = 2
+script = ExtResource("3_53i6v")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/UI/MarginContainer/Dialog" unique_id=1914928558]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aj8j7")
+
+[node name="Outline" type="Panel" parent="CanvasLayer/UI/MarginContainer/Dialog" unique_id=1549746113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gymnc")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/MarginContainer/Dialog" unique_id=969974570]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/MarginContainer/Dialog/MarginContainer" unique_id=626368933]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Text"
+label_settings = SubResource("LabelSettings_2i3el")
+
+[node name="SpeakerName" type="Label" parent="CanvasLayer/UI/MarginContainer/Dialog" unique_id=688624936]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -48.0
+offset_right = 284.0
+offset_bottom = -15.0
+text = "Speaker Name"
+label_settings = SubResource("LabelSettings_gymnc")
+vertical_alignment = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/UI/MarginContainer/Dialog" unique_id=264704195]
+stream = ExtResource("5_w0uk6")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/UI/MarginContainer/Dialog" unique_id=2081490108]
+wait_time = 0.025
+one_shot = true
+
+[node name="Fadeout" type="ColorRect" parent="CanvasLayer/UI" unique_id=1804840797]
+material = SubResource("ShaderMaterial_2i3el")
+custom_minimum_size = Vector2(960, 960)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dkurumdwgfffu"]
+
+[ext_resource type="Script" uid="uid://h7puebe2b0sf" path="res://scripts/puzzle/props/script_prop_fan.gd" id="1_glocq"]
+[ext_resource type="Texture2D" uid="uid://cqjneg2xflby6" path="res://assets/puzzles/texture_fan.png" id="2_s3u37"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pt8ib"]
+atlas = ExtResource("2_s3u37")
+region = Rect2(0, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vntk"]
+atlas = ExtResource("2_s3u37")
+region = Rect2(64, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3i1b"]
+atlas = ExtResource("2_s3u37")
+region = Rect2(128, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apb70"]
+atlas = ExtResource("2_s3u37")
+region = Rect2(192, 0, 64, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2i3el"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pt8ib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vntk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3i1b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apb70")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2i3el"]
+size = Vector2(384, 128)
+
+[sub_resource type="Gradient" id="Gradient_rqhg3"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.93121696)
+colors = PackedColorArray(1, 1, 1, 0.12941177, 1, 1, 1, 0.39215687)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s3u37"]
+gradient = SubResource("Gradient_rqhg3")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_s3u37"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2i3el"]
+gradient = SubResource("Gradient_s3u37")
+width = 50
+
+[sub_resource type="Curve" id="Curve_gymnc"]
+_data = [Vector2(0, 0), 0.0, 4.311347, 0, 0, Vector2(0.6148326, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_g3dpu"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.30588236)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gymnc"]
+size = Vector2(64, 128)
+
+[node name="Fan" type="Node2D" unique_id=157563079]
+script = ExtResource("1_glocq")
+always = true
+free_on_done = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2053700763]
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_2i3el")
+autoplay = "default"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=81906191]
+position = Vector2(0, -32)
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1555874343]
+position = Vector2(224, 0)
+shape = SubResource("RectangleShape2D_2i3el")
+
+[node name="Range" type="NinePatchRect" parent="." unique_id=612585150]
+modulate = Color(0.46875, 0.79455566, 1, 1)
+offset_left = 32.0
+offset_top = -96.0
+offset_right = 416.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_s3u37")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=941644435]
+position = Vector2(-10, -32)
+amount = 21
+texture = SubResource("GradientTexture1D_2i3el")
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(1, 64)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 423.26
+initial_velocity_max = 423.26
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+split_scale = true
+scale_curve_x = SubResource("Curve_gymnc")
+scale_curve_y = null
+color_initial_ramp = SubResource("Gradient_g3dpu")
+
+[node name="DeleteArea" type="Area2D" parent="." unique_id=1107836884]
+position = Vector2(0, -32)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeleteArea" unique_id=99377382]
+shape = SubResource("RectangleShape2D_gymnc")
+debug_color = Color(1, 1, 1, 0)

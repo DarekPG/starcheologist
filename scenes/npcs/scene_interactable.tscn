@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://2shyldx8hswp"]
+
+[ext_resource type="FontFile" uid="uid://dywt8uikrjccy" path="res://assets/font_nullcore_24_regular.ttf" id="1_cjxp4"]
+[ext_resource type="Script" uid="uid://bnsw8h175vck8" path="res://scripts/dialogue/script_interactable.gd" id="1_we6by"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2i3el"]
+font = ExtResource("1_cjxp4")
+font_size = 32
+
+[node name="Interactable" type="Node2D" unique_id=1276619307]
+script = ExtResource("1_we6by")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1162480151]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Label" type="Label" parent="." unique_id=1641572754]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.5
+offset_right = 20.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "E"
+label_settings = SubResource("LabelSettings_2i3el")
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Label" unique_id=897332730]
+show_behind_parent = true
+layout_mode = 0
+offset_top = -7.0
+offset_right = 40.0
+offset_bottom = 33.0

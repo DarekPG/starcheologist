@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://v8mklhdnvp6y" path="res://scripts/script_room_exit.gd" id="4_k6qol"]
 [ext_resource type="Texture2D" uid="uid://b1i7qnyx0y1mm" path="res://assets/backgrounds/texture_stars.png" id="5_iywwq"]
 [ext_resource type="Texture2D" uid="uid://cdnvm7wpfgyxr" path="res://assets/backgrounds/texture_crash_planet.png" id="7_iywwq"]
+[ext_resource type="PackedScene" uid="uid://2shyldx8hswp" path="res://scenes/npcs/scene_interactable.tscn" id="8_enisr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c4nei"]
 size = Vector2(128, 128)
@@ -115,3 +116,9 @@ texture = SubResource("GradientTexture2D_2i3el")
 texture_repeat = 2
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_iywwq")
+
+[node name="Interactable" parent="World" parent_id_path=PackedInt32Array(1815901708) index="8" unique_id=1276619307 instance=ExtResource("8_enisr")]
+position = Vector2(-192, -192)
+dialogue = "This is test dialog.
+It works now!
+Look at this."
