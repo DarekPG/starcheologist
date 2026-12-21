@@ -1,35 +1,38 @@
 [gd_scene format=3 uid="uid://c57jpmxky0aaw"]
 
-[ext_resource type="Script" uid="uid://dtj2pqr2yeuw0" path="res://scripts/puzzle/props/script_prop_piston.gd" id="1_6ogmc"]
-[ext_resource type="Texture2D" uid="uid://cw4o0nwnb7d2r" path="res://assets/puzzles/texture_piston.png" id="2_45xqf"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l3q0w"]
-atlas = ExtResource("2_45xqf")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jm2vo"]
-atlas = ExtResource("2_45xqf")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7jtht"]
-atlas = ExtResource("2_45xqf")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5l0es"]
-atlas = ExtResource("2_45xqf")
-region = Rect2(384, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6ogmc"]
-atlas = ExtResource("2_45xqf")
-region = Rect2(128, 0, 128, 128)
+[ext_resource type="Script" uid="uid://dtj2pqr2yeuw0" path="res://scripts/puzzle/props/script_prop_piston_double.gd" id="1_4r2kc"]
+[ext_resource type="Texture2D" uid="uid://bv08vhmmkcktf" path="res://assets/puzzles/texture_double_piston.png" id="2_5fjwh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_45xqf"]
-atlas = ExtResource("2_45xqf")
+atlas = ExtResource("2_5fjwh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3q0w"]
+atlas = ExtResource("2_5fjwh")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm2vo"]
+atlas = ExtResource("2_5fjwh")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jtht"]
+atlas = ExtResource("2_5fjwh")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5l0es"]
+atlas = ExtResource("2_5fjwh")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypdp0"]
+atlas = ExtResource("2_5fjwh")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2i3el"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45xqf")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l3q0w")
 }, {
@@ -43,10 +46,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_5l0es")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6ogmc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_45xqf")
+"texture": SubResource("AtlasTexture_ypdp0")
 }],
 "loop": 0,
 "name": &"default",
@@ -60,7 +60,7 @@ size = Vector2(1, 1)
 size = Vector2(128, 64)
 
 [node name="Piston" type="Node2D" unique_id=529718228]
-script = ExtResource("1_6ogmc")
+script = ExtResource("1_4r2kc")
 always = true
 use_time = 0.01
 free_on_done = false

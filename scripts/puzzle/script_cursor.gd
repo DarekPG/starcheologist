@@ -45,6 +45,8 @@ func _process(delta: float) -> void:
 		change_build_mode(!build)
 
 func spawn_scene():
+	if !scene_to_spawn: return
+
 	var scene = scene_to_spawn.instantiate()
 	scene.global_position = (get_global_mouse_position() - HALF_STEP).snapped(Vector2(64,64)) + HALF_STEP
 	scene.rotation_degrees = target_rotation

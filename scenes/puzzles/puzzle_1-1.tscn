@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://sh154lpsyqta" path="res://assets/tilemaps/texture_puzzles.png" id="2_ryp6w"]
 [ext_resource type="Texture2D" uid="uid://d2fe0xdf8iaid" path="res://assets/puzzles/texture_treasures.png" id="3_0wp1e"]
 [ext_resource type="Script" uid="uid://d1ffpxvmnoh3y" path="res://scripts/puzzle/script_puzzle.gd" id="3_2divw"]
-[ext_resource type="Script" uid="uid://b1yyigrkb1i62" path="res://scripts/script_particle_group.gd" id="5_rqhg3"]
+[ext_resource type="PackedScene" uid="uid://c68kvvf1jbmd7" path="res://scenes/puzzles/treasure/scene_break_particles.tscn" id="5_rqhg3"]
 [ext_resource type="PackedScene" uid="uid://dkurumdwgfffu" path="res://assets/puzzles/scenes/scene_fan.tscn" id="5_x63c3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0sgx"]
@@ -134,46 +134,12 @@ sources/0 = SubResource("TileSetAtlasSource_u0sgx")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2i3el"]
 size = Vector2(127, 63)
 
-[sub_resource type="Gradient" id="Gradient_rqhg3"]
-interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.6507937, 0.7063492)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_rqhg3"]
-gradient = SubResource("Gradient_rqhg3")
-width = 128
-height = 128
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="Curve" id="Curve_empxk"]
-_data = [Vector2(0, 0), 0.0, 3.4312525, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_e0vdc"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="Gradient" id="Gradient_empxk"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2i3el"]
-gradient = SubResource("Gradient_empxk")
-width = 1000
-
-[sub_resource type="Curve" id="Curve_aj8j7"]
-_data = [Vector2(0, 1), 0.0, 1.1988084, 0, 0, Vector2(1, 0), -3.1390398, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_gymnc"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gymnc"]
 size = Vector2(128, 64)
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_x63c3"]
-
 [sub_resource type="ButtonGroup" id="ButtonGroup_rqhg3"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_empxk"]
 
 [node name="Puzzle" unique_id=1536255958 instance=ExtResource("1_4aq71")]
 
@@ -205,46 +171,7 @@ region_rect = Rect2(0, 0, 128, 64)
 shape = SubResource("RectangleShape2D_2i3el")
 debug_color = Color(0.6059896, 0.70196074, 0, 0.41960785)
 
-[node name="BreakParticles" type="Node2D" parent="World/Treasure" index="2" unique_id=1967082197]
-script = ExtResource("5_rqhg3")
-metadata/_custom_type_script = "uid://b1yyigrkb1i62"
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="World/Treasure/BreakParticles" index="0" unique_id=1609850096]
-emitting = false
-amount = 1
-texture = SubResource("GradientTexture2D_rqhg3")
-lifetime = 0.3
-one_shot = true
-gravity = Vector2(0, 0)
-scale_amount_curve = SubResource("Curve_empxk")
-color_ramp = SubResource("Gradient_e0vdc")
-
-[node name="CPUParticles2D2" type="CPUParticles2D" parent="World/Treasure/BreakParticles" index="1" unique_id=2008559447]
-emitting = false
-amount = 1
-texture = SubResource("GradientTexture2D_rqhg3")
-lifetime = 0.15000000000000002
-one_shot = true
-gravity = Vector2(0, 0)
-scale_amount_min = 1.5
-scale_amount_max = 1.5
-scale_amount_curve = SubResource("Curve_empxk")
-color_ramp = SubResource("Gradient_e0vdc")
-
-[node name="CPUParticles2D3" type="CPUParticles2D" parent="World/Treasure/BreakParticles" index="2" unique_id=436840652]
-emitting = false
-amount = 3
-texture = SubResource("GradientTexture2D_2i3el")
-lifetime = 0.2
-one_shot = true
-explosiveness = 1.0
-gravity = Vector2(0, 0)
-angular_velocity_min = 100.0
-angular_velocity_max = 100.0
-angle_min = -180.0
-angle_max = 180.0
-scale_amount_curve = SubResource("Curve_aj8j7")
-color_ramp = SubResource("Gradient_gymnc")
+[node name="BreakParticles" parent="World/Treasure" index="2" unique_id=987988210 instance=ExtResource("5_rqhg3")]
 
 [node name="HitDetection" type="Area2D" parent="World/Treasure" index="3" unique_id=610719910]
 collision_layer = 0
@@ -260,7 +187,6 @@ tile_set = SubResource("TileSet_xlc2s")
 metadata/_edit_lock_ = true
 
 [node name="Camera2D" parent="World" parent_id_path=PackedInt32Array(1606488331) index="6" unique_id=1425387722]
-unique_name_in_owner = true
 position = Vector2(0, 50)
 limit_left = -480
 limit_top = -746
@@ -273,19 +199,29 @@ scene_to_spawn = ExtResource("5_x63c3")
 [node name="Sprite2D" parent="World/Cursor" index="0" unique_id=283746721]
 modulate = Color(1, 0.827451, 0.30980393, 1)
 
-[node name="Drill" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1137771847) index="0" unique_id=52230055]
-button_group = SubResource("ButtonGroup_x63c3")
-
-[node name="Fan" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1137771847) index="1" unique_id=315910657]
-button_group = SubResource("ButtonGroup_x63c3")
-
-[node name="Piston" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1137771847) index="2" unique_id=2111019193]
-button_group = SubResource("ButtonGroup_x63c3")
-
-[node name="Build" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer/HBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1571710747) index="0" unique_id=1656807138]
+[node name="Drill" parent="CanvasLayer/Container/BuildMenu/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1137771847) index="0" unique_id=52230055]
 button_group = SubResource("ButtonGroup_rqhg3")
 
-[node name="Delete" parent="CanvasLayer/Container/MarginContainer/VBoxContainer/Control2/MarginContainer/HBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1571710747) index="2" unique_id=732792820]
+[node name="Fan" parent="CanvasLayer/Container/BuildMenu/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1137771847) index="1" unique_id=315910657]
 button_group = SubResource("ButtonGroup_rqhg3")
+
+[node name="Piston" parent="CanvasLayer/Container/BuildMenu/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1137771847) index="2" unique_id=2111019193]
+button_group = SubResource("ButtonGroup_rqhg3")
+
+[node name="Piston2" parent="CanvasLayer/Container/BuildMenu/VBoxContainer/Control/ScrollContainer/MarginContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1137771847) index="3" unique_id=1477732709]
+button_group = SubResource("ButtonGroup_rqhg3")
+
+[node name="Build" parent="CanvasLayer/Container/BuildMenu/VBoxContainer/Control2/MarginContainer/HBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1571710747) index="0" unique_id=1656807138]
+button_group = SubResource("ButtonGroup_empxk")
+
+[node name="Delete" parent="CanvasLayer/Container/BuildMenu/VBoxContainer/Control2/MarginContainer/HBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1571710747) index="2" unique_id=732792820]
+button_group = SubResource("ButtonGroup_empxk")
+
+[node name="Reset" parent="CanvasLayer/Container/BuildMenu/VBoxContainer/Control2/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1117419040) index="2" unique_id=1756802519]
+custom_minimum_size = Vector2(47, 0)
+size_flags_horizontal = 1
+
+[node name="Button" parent="CanvasLayer/Container/BuildMenu/VBoxContainer" parent_id_path=PackedInt32Array(618927039) index="3" unique_id=406731152 node_paths=PackedStringArray("treasure")]
+treasure = NodePath("../../../../../World/Treasure")
 
 [connection signal="body_entered" from="World/Treasure/HitDetection" to="World/Treasure" method="break_treasure" unbinds=1]

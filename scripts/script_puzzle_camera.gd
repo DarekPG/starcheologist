@@ -3,11 +3,17 @@ extends Camera2D; class_name PuzzleCamera
 @export var speed = 500.0
 var shake_power: float = 0.0
 
-func _physics_process(delta: float) -> void:
-	var axis_h = Input.get_axis(&"left", &"right")
-	var axis_v = Input.get_axis(&"up", &"down")
+var target_node: Node2D
 
-	position += Vector2(axis_h, axis_v) * (speed * 1.5 if Input.is_action_pressed(&"sprint") else speed) * delta
+func _physics_process(delta: float) -> void:
+	if target_node:
+		position = position.lerp(target_node.global_position, 1.0 - exp(-10.0 * delta))
+
+	else:
+		var axis_h = Input.get_axis(&"left", &"right")
+		var axis_v = Input.get_axis(&"up", &"down")
+
+		position += Vector2(axis_h, axis_v) * (speed * 1.5 if Input.is_action_pressed(&"sprint") else speed) * delta
 
 	var extents_vector = Vector2(960, 540) / 2.0
 

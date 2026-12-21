@@ -18,6 +18,10 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://dogu3gdrcb5rs"
 
+[debug]
+
+gdscript/warnings/standalone_ternary=0
+
 [display]
 
 window/size/viewport_width=960

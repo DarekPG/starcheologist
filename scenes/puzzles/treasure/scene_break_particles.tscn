@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c68kvvf1jbmd7"]
+
+[ext_resource type="Script" uid="uid://b1yyigrkb1i62" path="res://scripts/script_particle_group.gd" id="1_yacw5"]
+
+[sub_resource type="Gradient" id="Gradient_rqhg3"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.6507937, 0.7063492)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rqhg3"]
+gradient = SubResource("Gradient_rqhg3")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_empxk"]
+_data = [Vector2(0, 0), 0.0, 3.4312525, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_e0vdc"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_empxk"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2i3el"]
+gradient = SubResource("Gradient_empxk")
+width = 1000
+
+[sub_resource type="Curve" id="Curve_aj8j7"]
+_data = [Vector2(0, 1), 0.0, 1.1988084, 0, 0, Vector2(1, 0), -3.1390398, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_gymnc"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="BreakParticles" type="Node2D" unique_id=987988210]
+script = ExtResource("1_yacw5")
+metadata/_custom_type_script = "uid://b1yyigrkb1i62"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1636441671]
+emitting = false
+amount = 1
+texture = SubResource("GradientTexture2D_rqhg3")
+lifetime = 0.3
+one_shot = true
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Curve_empxk")
+color_ramp = SubResource("Gradient_e0vdc")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=1285777027]
+emitting = false
+amount = 1
+texture = SubResource("GradientTexture2D_rqhg3")
+lifetime = 0.15000000000000002
+one_shot = true
+gravity = Vector2(0, 0)
+scale_amount_min = 1.5
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_empxk")
+color_ramp = SubResource("Gradient_e0vdc")
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="." unique_id=647397169]
+emitting = false
+amount = 3
+texture = SubResource("GradientTexture2D_2i3el")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+gravity = Vector2(0, 0)
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_curve = SubResource("Curve_aj8j7")
+color_ramp = SubResource("Gradient_gymnc")
